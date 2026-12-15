@@ -1,0 +1,7 @@
+# Solo las páginas públicas del módulo; las clases internas no se abren desde el navegador
+<Files "*.php">
+    Require all denied
+</Files>
+<FilesMatch "^(index|api)\.php$">
+    Require all granted
+</FilesMatch>

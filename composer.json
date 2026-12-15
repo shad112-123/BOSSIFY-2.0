@@ -1,0 +1,17 @@
+{
+    "name": "waytech/bossify",
+    "description": "BOSSIFY - Trazabilidad de requerimientos del proyecto BOSS (Hackathon UAI 2026)",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-fileinfo": "*",
+        "ext-pdo": "*",
+        "phpmailer/phpmailer": "^7.5",
+        "phpoffice/phpspreadsheet": "^5.13"
+    },
+    "config": {
+        "platform": { "php": "8.2.12" },
+        "sort-packages": true
+    }
+}

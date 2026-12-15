@@ -1,0 +1,2 @@
+# Acceso web denegado: solo PHP lee estos archivos
+Require all denied

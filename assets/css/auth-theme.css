@@ -1,0 +1,143 @@
+/* =====================================================================
+   Tema de las pantallas de acceso (login y recuperación de Danna).
+   - Tema claro: el diseño original de login.css / recuperar-password.css, sin cambios.
+   - Tema oscuro: misma estructura con la paleta del sistema (assets/css/app.css).
+   No modifica login.css ni recuperar-password.css: solo los sobreescribe.
+   ===================================================================== */
+
+/* ---------- Elementos comunes a ambos temas ---------- */
+.form-panel, .recovery-card { position: relative; }
+
+.auth-theme-toggle {
+    position: absolute; top: 18px; right: 18px; z-index: 5;
+    width: 38px; height: 38px; border-radius: 11px;
+    display: grid; place-items: center; cursor: pointer;
+    border: 1px solid #e1e7ef; background: #fff; color: #5a6b86;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.auth-theme-toggle:hover { color: #142b59; border-color: #c7d3e6; }
+
+.server-alert.success {
+    background: #eaf7f0; color: #23734b; border: 1px solid #cdebdc;
+}
+.recovery-alert.demo {
+    background: #eef2ff; color: #3c3f9e; border: 1px solid #d9defd;
+    display: flex; gap: 10px; align-items: flex-start;
+}
+.recovery-alert.demo strong { letter-spacing: 3px; font-size: 1.05em; }
+
+/* ---------- Tema oscuro ---------- */
+[data-bs-theme="dark"] {
+    --auth-bg: #09090f;
+    --auth-surface: #111219;
+    --auth-surface-2: #171822;
+    --auth-border: rgba(255, 255, 255, .08);
+    --auth-border-strong: rgba(255, 255, 255, .15);
+    --auth-text: #ececf3;
+    --auth-muted: #9c9db3;
+    --auth-subtle: #6c6e86;
+    --auth-brand: #7c5cff;
+    --auth-brand-2: #9b85ff;
+    --auth-accent: #22d3ee;
+    color-scheme: dark;
+}
+
+[data-bs-theme="dark"] body { background: var(--auth-bg); color: var(--auth-text); }
+
+/* Login */
+[data-bs-theme="dark"] .login-page {
+    background:
+        radial-gradient(900px 500px at 85% 10%, rgba(124, 92, 255, .16), transparent 60%),
+        radial-gradient(700px 400px at 10% 95%, rgba(34, 211, 238, .08), transparent 60%),
+        var(--auth-bg);
+}
+[data-bs-theme="dark"] .ambient-one { background: rgba(124, 92, 255, .14); filter: blur(60px); }
+[data-bs-theme="dark"] .ambient-two { background: rgba(34, 211, 238, .10); filter: blur(60px); }
+[data-bs-theme="dark"] .login-layout {
+    background: var(--auth-surface);
+    border-color: var(--auth-border);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7), 0 0 0 1px var(--auth-border);
+}
+[data-bs-theme="dark"] .brand-panel {
+    background: linear-gradient(145deg, #15123a 0%, #231a5c 55%, #1b3a74 100%);
+}
+[data-bs-theme="dark"] .brand-content h1 em { color: #b8a9ff; }
+[data-bs-theme="dark"] .form-heading h2,
+[data-bs-theme="dark"] .mobile-brand { color: var(--auth-text); }
+[data-bs-theme="dark"] .form-heading p,
+[data-bs-theme="dark"] .form-bottom small,
+[data-bs-theme="dark"] .form-copyright { color: var(--auth-muted); }
+[data-bs-theme="dark"] .welcome-tag { background: rgba(124, 92, 255, .15); color: var(--auth-brand-2); }
+[data-bs-theme="dark"] .field-group label { color: var(--auth-muted); }
+[data-bs-theme="dark"] .input-wrap { background: var(--auth-surface-2); border-color: var(--auth-border); }
+[data-bs-theme="dark"] .input-wrap:focus-within { border-color: var(--auth-brand); box-shadow: 0 0 0 3px rgba(124, 92, 255, .25); }
+[data-bs-theme="dark"] .input-wrap.invalid { background: rgba(239, 68, 68, .08); border-color: #ef4444; }
+[data-bs-theme="dark"] .input-wrap.valid { border-color: #22c55e; }
+[data-bs-theme="dark"] .input-wrap input { color: var(--auth-text); }
+[data-bs-theme="dark"] .input-wrap input::placeholder { color: var(--auth-subtle); }
+[data-bs-theme="dark"] .input-wrap input:-webkit-autofill {
+    -webkit-text-fill-color: var(--auth-text);
+    -webkit-box-shadow: 0 0 0 40px var(--auth-surface-2) inset;
+}
+[data-bs-theme="dark"] .field-icon,
+[data-bs-theme="dark"] .toggle-password,
+[data-bs-theme="dark"] .secure-note { color: var(--auth-subtle); }
+[data-bs-theme="dark"] .remember-option { color: var(--auth-muted) !important; }
+[data-bs-theme="dark"] .remember-option input { accent-color: var(--auth-brand); }
+[data-bs-theme="dark"] .submit-button {
+    background: linear-gradient(100deg, #6446f0, #7c5cff 55%, #5b6cff);
+    box-shadow: 0 10px 28px -10px rgba(124, 92, 255, .8);
+}
+[data-bs-theme="dark"] .forgot-password { color: var(--auth-brand-2); }
+[data-bs-theme="dark"] .forgot-password:hover { color: #c7bcff; }
+[data-bs-theme="dark"] .form-copyright span { color: var(--auth-brand-2); }
+[data-bs-theme="dark"] .server-alert,
+[data-bs-theme="dark"] .client-alert { background: rgba(239, 68, 68, .10); color: #fca5a5; border-color: rgba(239, 68, 68, .30); }
+[data-bs-theme="dark"] .server-alert.success { background: rgba(34, 197, 94, .10); color: #86efac; border-color: rgba(34, 197, 94, .30); }
+
+/* Recuperación de contraseña */
+[data-bs-theme="dark"] .recovery-page {
+    background:
+        radial-gradient(800px 450px at 10% 10%, rgba(124, 92, 255, .14), transparent 60%),
+        radial-gradient(700px 400px at 90% 90%, rgba(34, 211, 238, .08), transparent 60%),
+        var(--auth-bg);
+}
+[data-bs-theme="dark"] .recovery-card {
+    background: var(--auth-surface);
+    border-color: var(--auth-border);
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7);
+}
+[data-bs-theme="dark"] .back-link,
+[data-bs-theme="dark"] .recovery-heading p,
+[data-bs-theme="dark"] .recovery-footer,
+[data-bs-theme="dark"] .password-hint { color: var(--auth-muted); }
+[data-bs-theme="dark"] .back-link:hover { color: var(--auth-text); }
+[data-bs-theme="dark"] .recovery-logo { background: rgba(124, 92, 255, .15); color: var(--auth-brand-2); }
+[data-bs-theme="dark"] .recovery-tag,
+[data-bs-theme="dark"] .recovery-footer i { color: var(--auth-brand-2); }
+[data-bs-theme="dark"] .recovery-heading h1 { color: var(--auth-text); }
+[data-bs-theme="dark"] .recovery-card label { color: var(--auth-muted); }
+[data-bs-theme="dark"] .recovery-input > i:first-child,
+[data-bs-theme="dark"] .password-toggle { color: var(--auth-subtle); }
+[data-bs-theme="dark"] .recovery-input input {
+    background: var(--auth-surface-2); border-color: var(--auth-border); color: var(--auth-text);
+}
+[data-bs-theme="dark"] .recovery-input input:focus { background: var(--auth-surface-2); border-color: var(--auth-brand); box-shadow: 0 0 0 3px rgba(124, 92, 255, .25); }
+[data-bs-theme="dark"] .recovery-input input::placeholder { color: var(--auth-subtle); }
+[data-bs-theme="dark"] .recovery-card form > button { background: linear-gradient(100deg, #6446f0, #7c5cff); }
+[data-bs-theme="dark"] .recovery-card form > button:hover { background: linear-gradient(100deg, #5235d4, #6d50f5); }
+[data-bs-theme="dark"] .recovery-alert.success { background: rgba(34, 197, 94, .10); color: #86efac; }
+[data-bs-theme="dark"] .recovery-alert.error { background: rgba(239, 68, 68, .10); color: #fca5a5; }
+[data-bs-theme="dark"] .recovery-alert.demo { background: rgba(124, 92, 255, .12); color: #c7bcff; border-color: rgba(124, 92, 255, .3); }
+
+[data-bs-theme="dark"] .auth-theme-toggle { background: var(--auth-surface-2); border-color: var(--auth-border); color: var(--auth-muted); }
+[data-bs-theme="dark"] .auth-theme-toggle:hover { color: var(--auth-text); border-color: var(--auth-border-strong); }
+
+/* Celular (login.css pone el fondo blanco a pantalla completa) */
+@media (max-width: 650px) {
+    [data-bs-theme="dark"] .login-page { background: var(--auth-surface); }
+    [data-bs-theme="dark"] .mobile-brand .brand-logo { background: linear-gradient(135deg, #7c5cff, #22d3ee); }
+}
+
+/* Separador sobre "¿Olvidaste tu contraseña?" */
+[data-bs-theme="dark"] .form-bottom { border-color: var(--auth-border) !important; }

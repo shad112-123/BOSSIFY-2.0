@@ -1,0 +1,14 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(composer\.(json|lock)|README\.md|PROGRESO\.md|\.gitignore)$">
+    Require all denied
+</FilesMatch>
+
+# Dependencias de Composer: no accesibles desde la web
+RedirectMatch 404 /vendor/
+
+# Clases y parciales internos de los módulos (*Repo.php, _parcial.php): solo se incluyen desde PHP
+<FilesMatch "(Repo\.php|^_[a-z_]+\.php)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,30 @@
+# Dependencias de Composer
+/vendor/
+
+# Configuración local (API keys, credenciales de BD)
+/config/config.php
+/config/ai_config.php
+/config/mail.php
+
+# Archivos subidos por los usuarios
+/uploads/*
+!/uploads/.gitkeep
+!/uploads/.htaccess
+
+# Exportaciones temporales
+/tmp/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Archivos temporales de pruebas locales
+/_shot.php
+/shot-tmp.php
+/rec-tmp.*
+/_frame.html
+/_theme.html
+*.tmp
